@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>UBUNTU AI — L’Arbre à Palabres Numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--black:#000;--surface:#120f0c;--raised:#1b1511;--gold:#d4af37;--light:#f6e08b;--terra:#c85a32;--text:#f5f0eb;--muted:#a89f96;--border:rgba(212,175,55,.25)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 15% 15%,rgba(212,175,55,.05),transparent 40%),#000;color:var(--text);font:15px 'Plus Jakarta Sans',sans-serif}.kuba{height:7px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,#000 14px 18px,var(--terra) 18px 32px,#000 32px 36px)}
+    header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem;background:rgba(0,0,0,.94);border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:.8rem}.emblem{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:25px}.brand h1{margin:0;color:var(--gold);font:700 1.3rem Cinzel,serif;letter-spacing:2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:.75rem;font-style:italic}.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}select,button,input{font:inherit}select,button{padding:.6rem .85rem;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}button{cursor:pointer}button:hover,select:hover{border-color:var(--gold)}.gold{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}.quota{display:flex;justify-content:space-between;padding:.6rem 2rem;background:var(--surface);border-bottom:1px solid var(--border);color:var(--muted);font-size:.8rem}.quota strong{color:var(--light)}
+    main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:1.2rem;width:min(1400px,100%);margin:auto;padding:1.4rem;flex:1}aside{display:flex;flex-direction:column;gap:1rem}.card,.chat{background:var(--surface);border:1px solid var(--border);border-radius:14px}.card{padding:1.2rem}.card h2{margin:0 0 .8rem;color:var(--gold);font:600 .95rem Cinzel,serif}.proverb{color:var(--light);font-style:italic;line-height:1.6}.origin{color:var(--terra);font-size:.76rem;font-weight:700;text-transform:uppercase}.topic{width:100%;margin:.25rem 0;text-align:left;background:var(--raised)}.chat{height:min(78vh,850px);min-height:480px;display:flex;flex-direction:column;overflow:hidden}.messages{flex:1;overflow:auto;padding:1.4rem;display:flex;flex-direction:column;gap:1rem}.message{max-width:85%;padding:1rem 1.1rem;border-radius:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.message.ubuntu{align-self:flex-start;background:var(--raised);border-left:3px solid var(--gold)}.message.user{align-self:flex-end;background:#2d221b;border:1px solid rgba(200,90,50,.4);color:var(--light)}.sender{display:block;margin-bottom:.35rem;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.6px}.user .sender{color:var(--terra);text-align:right}.input-area{display:flex;gap:.7rem;padding:1rem;background:var(--raised);border-top:1px solid var(--border)}.input-area input{min-width:0;flex:1;padding:.8rem 1rem;border:1px solid var(--border);border-radius:9px;background:#000;color:var(--text)}.input-area input:focus{outline:1px solid var(--gold)}.input-area button{padding-inline:1.3rem}.hint{padding:0 1rem .7rem;color:var(--muted);font-size:.75rem;background:var(--raised)}.error{color:#ffb4a2}.busy{opacity:.7}
+    @media(max-width:800px){header{padding:1rem;align-items:flex-start;flex-direction:column}.quota{padding:.6rem 1rem}main{grid-template-columns:1fr;padding:.8rem}aside{display:none}.chat{height:calc(100vh - 180px);min-height:380px}.message{max-width:95%}}
+  </style>
+</head>
+<body>
+  <div class="kuba"></div>
+  <header>
+    <div class="brand"><div class="emblem" aria-hidden="true">✦</div><div><h1>UBUNTU</h1><p>Umuntu ngumuntu ngabantu</p></div></div>
+    <div class="controls">
+      <label for="langSelect" class="sr-only">Langue</label>
+      <select id="langSelect" aria-label="Langue" onchange="changerSalutation()"><option value="fr">Français</option><option value="am">አማርኛ</option><option value="sw">Swahili</option><option value="ln">Lingala</option><option value="wo">Wolof</option><option value="zu">Zoulou</option><option value="en">English</option></select>
+      <label for="modelSelect" class="sr-only">Modèle d’IA</label>
+      <select id="modelSelect" aria-label="Modèle d’IA" onchange="changerModele(this.value)"><option value="claude">Claude Sonnet 4.6</option><option value="openai">OpenAI GPT-4o mini</option><option value="gemini">Gemini 2.5 Flash</option></select>
+      <button class="gold" type="button" onclick="configurerCle()">Configurer la clé API</button>
+    </div>
+  </header>
+  <div class="quota"><span>Modèle actif : <strong id="currentModelDisplay">Claude Sonnet 4.6</strong></span><span id="keyStatus">Clé API non configurée</span></div>
+  <main>
+    <aside>
+      <section class="card"><h2>✦ Sagesse du jour</h2><p class="proverb" id="proverbText">« Si tu veux aller vite, marche seul ; si tu veux aller loin, marchons ensemble. »</p><div class="origin" id="proverbOrigin">Proverbe africain</div><button style="width:100%;margin-top:1rem" type="button" onclick="nouveauProverbe()">Autre proverbe</button></section>
+      <section class="card"><h2>✦ Cercles de palabre</h2><button class="topic" type="button" onclick="lancerSujet('Comment appliquer la philosophie Ubuntu dans le leadership et l’entrepreneuriat moderne ?')">🌍 Leadership & entrepreneuriat</button><button class="topic" type="button" onclick="lancerSujet('Parle-moi de l’héritage scientifique et philosophique des grandes civilisations africaines.')">🏛️ Histoire & pensée africaine</button><button class="topic" type="button" onclick="lancerSujet('Aide-moi à résoudre un conflit au sein d’une équipe avec l’esprit de l’arbre à palabres.')">🤝 Médiation & arbre à palabres</button><button class="topic" type="button" onclick="lancerSujet('Comment bâtir une technologie souveraine et éthique au service des communautés ?')">⚡ Souveraineté & innovation</button></section>
+    </aside>
+    <section class="chat" aria-label="Conversation Ubuntu AI">
+      <div class="messages" id="chatMessages" aria-live="polite"><div class="message ubuntu"><span class="sender" id="welcomeSender">Ubuntu AI • Claude Sonnet 4.6</span><span id="welcomeMsg">Sawubona ! Bienvenue sous l'arbre à palabres numérique. Comment puis-je marcher à tes côtés aujourd'hui ?</span></div></div>
+      <form class="input-area" id="chatForm" onsubmit="envoyerMessage(event)"><input type="text" id="userInput" placeholder="Parle à Ubuntu AI…" autocomplete="off" required><button class="gold" id="sendButton" type="submit">Parler</button></form>
+      <div class="hint">Votre clé API est conservée uniquement en mémoire pendant cette session et n’est pas enregistrée dans le navigateur.</div>
+    </section>
+  </main>
+<script>
+  const SYSTEM_PROMPT = `Tu es UBUNTU AI (« Umuntu ngumuntu ngabantu » — Je suis parce que nous sommes). Tu unis la sagesse africaine, des proverbes authentiques et une rigueur technique de pointe. Réponds dans la langue de la personne et distingue les faits vérifiables des traditions ou proverbes.`;
+  const MODELES = { claude: 'Claude Sonnet 4.6', openai: 'GPT-4o mini', gemini: 'Gemini 2.5 Flash' };
+  const SALUTATIONS = {
+    fr: "Sawubona ! Bienvenue sous l'arbre à palabres numérique. Comment puis-je marcher à tes côtés aujourd'hui ?",
+    am: 'ሰላም! እንኳን ወደ ኡቡንቱ AI በደህና መጡ። ዛሬ እንዴት ልረዳዎት እችላለሁ?',
+    sw: 'Jambo ! Karibu chini ya mti wa mazungumzo. Nawezaje kutembea nawe leo?',
+    ln: 'Mbote ! Boyei malamu na nse ya nzete ya masolo. Ndenge nini nakoki kosalisa yo lelo?',
+    wo: 'Nanga def ! Dalal ak jàmm. Naka laa la mëna jàppale tey?',
+    zu: 'Sawubona ! Ngingakusiza kanjani namuhla?',
+    en: 'Welcome beneath the digital palaver tree. I am because we are — how may I walk beside you today?'
+  };
+  const PROVERBES = [
+    { text: '« Celui qui apprend, enseigne. » (የተማረ ያስተምራል)', origin: 'Proverbe éthiopien' },
+    { text: '« La connaissance est comme un jardin : si on ne la cultive pas, on ne peut pas la récolter. »', origin: 'Proverbe guinéen' },
+    { text: '« L’eau chaude n’oublie pas qu’elle a été froide. »', origin: 'Proverbe wolof' },
+    { text: '« Un seul bracelet ne tinte pas. »', origin: 'Proverbe congolais' },
+    { text: '« Lorsque les racines d’un arbre commencent à pourrir, il répand sa mort sur les branches. »', origin: 'Proverbe ashanti' }
+  ];
+  let historique = [];
+  let modeleActif = 'claude';
+  let apiKey = '';
+
+  function changerModele(modele) {
+    modeleActif = modele;
+    document.getElementById('currentModelDisplay').textContent = MODELES[modele];
+    document.getElementById('welcomeSender').textContent = `Ubuntu AI • ${MODELES[modele]}`;
+    document.getElementById('keyStatus').textContent = apiKey ? 'Clé API configurée pour cette session' : 'Clé API non configurée';
+  }
+  function configurerCle() {
+    const cle = window.prompt(`Collez votre clé API ${MODELES[modeleActif]}. Elle restera uniquement en mémoire dans cet onglet.`);
+    if (cle === null) return;
+    apiKey = cle.trim();
+    document.getElementById('keyStatus').textContent = apiKey ? 'Clé API configurée pour cette session' : 'Clé API non configurée';
+  }
+  function nouveauProverbe() {
+    const p = PROVERBES[Math.floor(Math.random() * PROVERBES.length)];
+    document.getElementById('proverbText').textContent = p.text;
+    document.getElementById('proverbOrigin').textContent = p.origin;
+  }
+  function changerSalutation() {
+    document.getElementById('welcomeMsg').textContent = SALUTATIONS[document.getElementById('langSelect').value];
+  }
+  function lancerSujet(texte) {
+    document.getElementById('userInput').value = texte;
+    document.getElementById('chatForm').requestSubmit();
+  }
+  function ajouterMessage(texte, type, modelName = MODELES[modeleActif]) {
+    const div = document.createElement('div');
+    div.className = `message ${type}`;
+    const tag = document.createElement('span');
+    tag.className = 'sender';
+    tag.textContent = type === 'ubuntu' ? `Ubuntu AI • ${modelName}` : 'Vous';
+    const body = document.createElement('span');
+    body.textContent = texte;
+    div.append(tag, body);
+    const messages = document.getElementById('chatMessages');
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return body;
+  }
+  async function interrogerUbuntuAI(message, moteur, cle, systemPrompt, messages) {
+    let url, headers, body;
+    if (moteur === 'gemini') {
+      url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cle)}`;
+      headers = { 'Content-Type': 'application/json' };
+      body = { system_instruction: { parts: [{ text: systemPrompt }] }, contents: messages.map(m => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: m.parts[0].text }] })) };
+    } else if (moteur === 'claude') {
+      url = 'https://api.anthropic.com/v1/messages';
+      headers = { 'Content-Type': 'application/json', 'x-api-key': cle, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' };
+      body = { model: 'claude-sonnet-4-6', max_tokens: 1024, system: systemPrompt, messages: messages.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })) };
+    } else if (moteur === 'openai') {
+      url = 'https://api.openai.com/v1/chat/completions';
+      headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${cle}` };
+      body = { model: 'gpt-4o-mini', messages: [{ role: 'system', content: systemPrompt }, ...messages.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text }))] };
+    } else {
+      throw new Error('Modèle non pris en charge.');
+    }
+    const response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error?.message || data.message || `Erreur API (${response.status}). Vérifiez la clé et les paramètres du fournisseur.`);
+    const answer = moteur === 'gemini' ? data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') : moteur === 'claude' ? data.content?.find(part => part.type === 'text')?.text : data.choices?.[0]?.message?.content;
+    if (typeof answer !== 'string' || !answer.trim()) throw new Error('Le fournisseur n’a renvoyé aucune réponse textuelle.');
+    return answer;
+  }
+  async function envoyerMessage(event) {
+    event.preventDefault();
+    const input = document.getElementById('userInput');
+    const message = input.value.trim();
+    if (!message) return;
+    if (!apiKey) {
+      const cle = window.prompt(`Entrez votre clé API ${MODELES[modeleActif]}. Elle ne sera pas enregistrée.`);
+      if (cle === null || !cle.trim()) return;
+      apiKey = cle.trim();
+      document.getElementById('keyStatus').textContent = 'Clé API configurée pour cette session';
+    }
+    ajouterMessage(message, 'user');
+    input.value = '';
+    const historyAvantEnvoi = [...historique, { role: 'user', parts: [{ text: message }] }];
+    historique = historyAvantEnvoi;
+    const responseElement = ajouterMessage('Ubuntu AI médite sous l’arbre à palabres…', 'ubuntu');
+    const button = document.getElementById('sendButton');
+    button.disabled = true;
+    button.classList.add('busy');
+    try {
+      const answer = await interrogerUbuntuAI(message, modeleActif, apiKey, SYSTEM_PROMPT, historyAvantEnvoi);
+      responseElement.textContent = answer;
+      historique.push({ role: 'model', parts: [{ text: answer }] });
+    } catch (error) {
+      responseElement.textContent = `Impossible d’obtenir une réponse : ${error.message}`;
+      responseElement.parentElement.classList.add('error');
+    } finally {
+      button.disabled = false;
+      button.classList.remove('busy');
+      input.focus();
+    }
+  }
+</script>
+</body>
+</html>
